@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ASS Locker</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, sans-serif;
+      background: #0b1020;
+      color: #edf2ff;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    main {
+      width: min(100%, 680px);
+    }
+
+    .panel {
+      background: #141b2e;
+      border: 1px solid #2b3652;
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 20px 60px #0005;
+    }
+
+    .eyebrow {
+      color: #9db4ff;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    h1 {
+      margin: 12px 0 8px;
+      font-size: 32px;
+    }
+
+    .intro {
+      color: #aebbd5;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .files {
+      display: grid;
+      gap: 12px;
+    }
+
+    .file {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid #303d5d;
+      border-radius: 14px;
+      background: #10172a;
+    }
+
+    .pdf {
+      width: 42px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: #38243a;
+      color: #ffb4c5;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .details {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .name {
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: #92a1bf;
+      margin-top: 3px;
+    }
+
+    .download {
+      color: #081226;
+      text-decoration: none;
+      background: #a9c2ff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .download:hover {
+      background: #c6d5ff;
+    }
+
+    .note {
+      color: #8190ae;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 22px;
+    }
+
+    @media (max-width: 430px) {
+      .panel {
+        padding: 22px;
+      }
+
+      .file {
+        flex-wrap: wrap;
+      }
+
+      .download {
+        margin-left: 56px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main>
+    <section class="panel">
+
+      <div class="eyebrow">Personal File Access</div>
+
+      <h1>Temporary PDF Locker</h1>
+
+      <p class="intro">
+        Your documents are ready.
+        Select a PDF below to download it to this device.
+        No GitHub login required.
+      </p>
+
+      <div class="files" id="files"></div>
+
+      <p class="note">
+        Files are hosted on public GitHub Release assets.
+        Anyone with access to this page can download them.
+      </p>
+
+    </section>
+  </main>
+
+  <script>
+
+    // YOUR GITHUB DETAILS
+    const GITHUB_USERNAME = "Aayush-Raut-01";
+    const REPOSITORY = "ProThing";
+
+    // EDIT THESE FILENAMES TO MATCH YOUR UPLOADED PDFs
+    const pdfs = [
+      {
+        title: "PDF 1",
+        filename: "AI_AGENT_A_PRINTS.pdf"
+      },
+      {
+        title: "PDF 2",
+        filename: "WAS-A-PRINTS.pdf"
+      },
+      {
+        title: "PDF 3",
+        filename: "document-3.pdf"
+      },
+      {
+        title: "PDF 4",
+        filename: "document-4.pdf"
+      }
+    ];
+
+    const container = document.getElementById("files");
+
+    pdfs.forEach((pdf) => {
+
+      const url =
+        `https://github.com/${GITHUB_USERNAME}/${REPOSITORY}/releases/latest/download/${encodeURIComponent(pdf.filename)}`;
+
+      const row = document.createElement("div");
+      row.className = "file";
+
+      const badge = document.createElement("div");
+      badge.className = "pdf";
+      badge.textContent = "PDF";
+
+      const details = document.createElement("div");
+      details.className = "details";
+
+      const name = document.createElement("div");
+      name.className = "name";
+      name.textContent = pdf.title;
+
+      const hint = document.createElement("div");
+      hint.className = "hint";
+      hint.textContent = pdf.filename;
+
+      details.append(name, hint);
+
+      const link = document.createElement("a");
+      link.className = "download";
+      link.href = url;
+      link.textContent = "Download ↓";
+      link.setAttribute("aria-label", `Download ${pdf.title}`);
+
+      row.append(badge, details, link);
+      container.append(row);
+
+    });
+
+  </script>
+
+</body>
+</html>
